@@ -32,3 +32,7 @@
 - DEC2（TS total-RNA）：H1 过（校正后 −0.108）；H2 不过（核富集越强越好）；S0 偏离 1 后过（0.992）；H3 不过（−0.011，事后放行）→ 形式 blind_spot，仅 H1 支撑（`RESULT_DEC2.md`）。
 - DEC3（ENTEx total vs GTEx poly(A)，冻结 4391be8）：R1、R2 都不过 → not_replicated；但蛋白编码中位 r ≈ 0，检验本身无分辨力，留出 lncRNA 只有 25 个（`RESULT_DEC3.md`）。
 - 综合：Decima 盲区只在单一供体 TS 上见到，机制假设不成立，第二套数据无法复核 → 按协议不立项，交作者确认关闭。
+
+## DEC4 多供体单细胞 total-RNA 复核（2026-12-01）
+- 作者「再找单细胞数据」→ 候选清单 `CANDIDATES_DEC4.md`：首选 snHH-seq 泛癌（figshare 22256212，CC BY 4.0，33 位患者，随机引物单细胞核 total RNA）。
+- 作者批准步骤 0（注释表 103 MB）。步骤 0 通过：21 / 34 位患者合格（≥ 5 个对得上的细胞类型）（`RESULT_DEC4_S0.md`）。下一步：作者批准下载 21 位患者的 h5ad（7.08 GB），然后冻结步骤 1 协议（含阳性对照）。

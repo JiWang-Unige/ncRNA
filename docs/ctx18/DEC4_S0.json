@@ -1,0 +1,454 @@
+{
+ "n_patients_with_mapped": 34,
+ "qualified": [
+  "AML_p2",
+  "BRCA_p1",
+  "BRCA_p2",
+  "BRCA_p3",
+  "BRCA_p4",
+  "COAD_p1",
+  "ESCA_p1",
+  "ESCA_p3",
+  "Glioma_p1",
+  "Glioma_p2",
+  "Glioma_p3",
+  "Glioma_p4",
+  "Glioma_p5",
+  "LUAD_p1",
+  "LUAD_p2",
+  "LUAD_p3",
+  "LUAD_p4",
+  "LUAD_p5",
+  "LUAD_p6",
+  "LUAD_p7",
+  "STAD_p1"
+ ],
+ "n_qualified": 21,
+ "pass": true,
+ "per_patient": {
+  "AML_p1": {
+   "n_types_ge50": 3,
+   "types": {
+    "Macrophage": 78,
+    "Plasma cell": 393,
+    "T cell": 1088
+   }
+  },
+  "AML_p2": {
+   "n_types_ge50": 5,
+   "types": {
+    "Erythroid": 233,
+    "Macrophage": 2211,
+    "Megakaryocyte": 292,
+    "Plasma cell": 346,
+    "T cell": 3128
+   }
+  },
+  "BRCA_p1": {
+   "n_types_ge50": 8,
+   "types": {
+    "B cell": 266,
+    "Endothelial cell": 1004,
+    "Fibroblast": 8554,
+    "Macrophage": 1854,
+    "Myofibroblast": 184,
+    "Plasma cell": 337,
+    "Smooth muscle cell": 1810,
+    "T cell": 271
+   }
+  },
+  "BRCA_p2": {
+   "n_types_ge50": 6,
+   "types": {
+    "Endothelial cell": 866,
+    "Fibroblast": 12111,
+    "Macrophage": 5198,
+    "Plasma cell": 216,
+    "Smooth muscle cell": 5749,
+    "T cell": 558
+   }
+  },
+  "BRCA_p3": {
+   "n_types_ge50": 7,
+   "types": {
+    "Endothelial cell": 633,
+    "Fibroblast": 2610,
+    "Granulocyte": 118,
+    "Macrophage": 1634,
+    "Plasma cell": 180,
+    "Smooth muscle cell": 316,
+    "T cell": 1284
+   }
+  },
+  "BRCA_p4": {
+   "n_types_ge50": 6,
+   "types": {
+    "Endothelial cell": 421,
+    "Fibroblast": 905,
+    "Macrophage": 1439,
+    "Plasma cell": 566,
+    "Smooth muscle cell": 281,
+    "T cell": 373
+   }
+  },
+  "COAD_p1": {
+   "n_types_ge50": 5,
+   "types": {
+    "Endothelial cell": 328,
+    "Fibroblast": 2571,
+    "Goblet cell": 2329,
+    "Macrophage": 1246,
+    "T cell": 70
+   }
+  },
+  "COAD_p2": {
+   "n_types_ge50": 4,
+   "types": {
+    "Endothelial cell": 83,
+    "Fibroblast": 294,
+    "Goblet cell": 280,
+    "Macrophage": 61
+   }
+  },
+  "ESCA_p1": {
+   "n_types_ge50": 5,
+   "types": {
+    "Endothelial cell": 198,
+    "Fibroblast": 1080,
+    "Macrophage": 362,
+    "Neuron": 1718,
+    "T cell": 244
+   }
+  },
+  "ESCA_p2": {
+   "n_types_ge50": 4,
+   "types": {
+    "Fibroblast": 255,
+    "Macrophage": 100,
+    "Neuron": 520,
+    "Smooth muscle cell": 207
+   }
+  },
+  "ESCA_p3": {
+   "n_types_ge50": 7,
+   "types": {
+    "B cell": 561,
+    "Endothelial cell": 378,
+    "Fibroblast": 2084,
+    "Macrophage": 1362,
+    "Neuron": 417,
+    "Smooth muscle cell": 368,
+    "T cell": 742
+   }
+  },
+  "Glioma_p1": {
+   "n_types_ge50": 6,
+   "types": {
+    "Astrocyte": 572,
+    "Endothelial cell": 138,
+    "Inhibitory neuron": 3363,
+    "Microglia": 201,
+    "Oligodendrocyte": 1795,
+    "Oligodendrocyte precursor cell": 601
+   }
+  },
+  "Glioma_p2": {
+   "n_types_ge50": 6,
+   "types": {
+    "Astrocyte": 776,
+    "Endothelial cell": 193,
+    "Inhibitory neuron": 1530,
+    "Microglia": 1706,
+    "Oligodendrocyte": 470,
+    "Oligodendrocyte precursor cell": 65
+   }
+  },
+  "Glioma_p3": {
+   "n_types_ge50": 6,
+   "types": {
+    "Astrocyte": 499,
+    "Endothelial cell": 193,
+    "Inhibitory neuron": 1033,
+    "Microglia": 1998,
+    "Oligodendrocyte": 2011,
+    "Oligodendrocyte precursor cell": 306
+   }
+  },
+  "Glioma_p4": {
+   "n_types_ge50": 6,
+   "types": {
+    "Astrocyte": 266,
+    "Endothelial cell": 178,
+    "Microglia": 2089,
+    "Neuron": 68,
+    "Oligodendrocyte": 4292,
+    "Oligodendrocyte precursor cell": 151
+   }
+  },
+  "Glioma_p5": {
+   "n_types_ge50": 7,
+   "types": {
+    "Astrocyte": 351,
+    "Endothelial cell": 448,
+    "Fibroblast": 878,
+    "Microglia": 2127,
+    "Oligodendrocyte": 1267,
+    "Oligodendrocyte precursor cell": 232,
+    "T cell": 380
+   }
+  },
+  "HCC_p1": {
+   "n_types_ge50": 3,
+   "types": {
+    "Endothelial cell": 1308,
+    "Hepatocyte": 12286,
+    "T cell": 2368
+   }
+  },
+  "HCC_p2": {
+   "n_types_ge50": 2,
+   "types": {
+    "Endothelial cell": 284,
+    "Hepatocyte": 4294
+   }
+  },
+  "HCC_p3": {
+   "n_types_ge50": 2,
+   "types": {
+    "Endothelial cell": 79,
+    "Hepatocyte": 1665
+   }
+  },
+  "HCC_p4": {
+   "n_types_ge50": 1,
+   "types": {
+    "Endothelial cell": 519
+   }
+  },
+  "HCC_p5": {
+   "n_types_ge50": 3,
+   "types": {
+    "Endothelial cell": 826,
+    "Hepatocyte": 15235,
+    "T cell": 728
+   }
+  },
+  "ICC_p1": {
+   "n_types_ge50": 1,
+   "types": {
+    "Endothelial cell": 208
+   }
+  },
+  "ICC_p2": {
+   "n_types_ge50": 1,
+   "types": {
+    "Endothelial cell": 217
+   }
+  },
+  "ICC_p3": {
+   "n_types_ge50": 3,
+   "types": {
+    "Endothelial cell": 471,
+    "Hepatocyte": 1834,
+    "T cell": 409
+   }
+  },
+  "ICC_p4": {
+   "n_types_ge50": 4,
+   "types": {
+    "Dendritic cell": 65,
+    "Endothelial cell": 1754,
+    "Hepatocyte": 9235,
+    "T cell": 778
+   }
+  },
+  "LUAD_p1": {
+   "n_types_ge50": 7,
+   "types": {
+    "AT1 cell": 52,
+    "AT2 cell": 289,
+    "Fibroblast": 336,
+    "Macrophage": 2002,
+    "Mast cell": 147,
+    "Plasma cell": 181,
+    "T cell": 434
+   }
+  },
+  "LUAD_p2": {
+   "n_types_ge50": 6,
+   "types": {
+    "AT1 cell": 611,
+    "AT2 cell": 1057,
+    "Ciliated cell": 55,
+    "Endothelial cell": 386,
+    "Fibroblast": 356,
+    "Macrophage": 1023
+   }
+  },
+  "LUAD_p3": {
+   "n_types_ge50": 7,
+   "types": {
+    "AT1 cell": 1054,
+    "AT2 cell": 2870,
+    "Ciliated cell": 53,
+    "Endothelial cell": 637,
+    "Fibroblast": 852,
+    "Macrophage": 5605,
+    "T cell": 532
+   }
+  },
+  "LUAD_p4": {
+   "n_types_ge50": 11,
+   "types": {
+    "AT1 cell": 2069,
+    "AT2 cell": 4796,
+    "Ciliated cell": 3229,
+    "Club cell": 829,
+    "Endothelial cell": 1172,
+    "Fibroblast": 1894,
+    "Macrophage": 7100,
+    "Mast cell": 253,
+    "Plasma cell": 167,
+    "Smooth muscle cell": 317,
+    "T cell": 413
+   }
+  },
+  "LUAD_p5": {
+   "n_types_ge50": 8,
+   "types": {
+    "AT1 cell": 923,
+    "AT2 cell": 1070,
+    "Ciliated cell": 137,
+    "Endothelial cell": 282,
+    "Fibroblast": 538,
+    "Macrophage": 2638,
+    "Plasma cell": 92,
+    "T cell": 301
+   }
+  },
+  "LUAD_p6": {
+   "n_types_ge50": 8,
+   "types": {
+    "AT1 cell": 657,
+    "AT2 cell": 3423,
+    "Ciliated cell": 487,
+    "Endothelial cell": 222,
+    "Fibroblast": 906,
+    "Macrophage": 2895,
+    "Plasma cell": 361,
+    "T cell": 1642
+   }
+  },
+  "LUAD_p7": {
+   "n_types_ge50": 5,
+   "types": {
+    "AT2 cell": 1797,
+    "Ciliated cell": 82,
+    "Fibroblast": 1189,
+    "Macrophage": 7760,
+    "T cell": 370
+   }
+  },
+  "READ_p1": {
+   "n_types_ge50": 0,
+   "types": {}
+  },
+  "STAD_p1": {
+   "n_types_ge50": 8,
+   "types": {
+    "B cell": 919,
+    "Endothelial cell": 1288,
+    "Fibroblast": 2786,
+    "Gastric mucus-secreting cell": 498,
+    "Macrophage": 334,
+    "Plasma cell": 106,
+    "Smooth muscle cell": 1214,
+    "T cell": 550
+   }
+  }
+ },
+ "decima_tracks": {
+  "Macrophage": {
+   "macrophage": 276
+  },
+  "Fibroblast": {
+   "fibroblast": 365
+  },
+  "Hepatocyte": {
+   "hepatocyte": 8
+  },
+  "T cell": {
+   "CD4-positive, alpha-beta T cell": 242,
+   "CD8-positive, alpha-beta T cell": 259
+  },
+  "Endothelial cell": {
+   "endothelial cell of vascular tree": 144,
+   "capillary endothelial cell": 171,
+   "blood vessel endothelial cell": 149
+  },
+  "AT2 cell": {
+   "type II pneumocyte": 51
+  },
+  "AT1 cell": {
+   "type I pneumocyte": 42
+  },
+  "Smooth muscle cell": {
+   "smooth muscle cell": 139
+  },
+  "Oligodendrocyte": {
+   "Oligodendrocyte": 175
+  },
+  "Oligodendrocyte precursor cell": {
+   "Oligodendrocyte precursor": 175
+  },
+  "Microglia": {
+   "Microglia": 181
+  },
+  "Astrocyte": {
+   "Astrocyte": 185
+  },
+  "Inhibitory neuron": {
+   "CGE interneuron": 151,
+   "MGE interneuron": 135
+  },
+  "Neuron": {
+   "neuron": 20
+  },
+  "Ciliated cell": {
+   "ciliated cell": 87
+  },
+  "Plasma cell": {
+   "plasma cell": 163
+  },
+  "B cell": {
+   "B cell": 198
+  },
+  "Goblet cell": {
+   "goblet cell": 78
+  },
+  "Club cell": {
+   "club cell": 72
+  },
+  "Mast cell": {
+   "mast cell": 116
+  },
+  "Megakaryocyte": {
+   "megakaryocyte": 20
+  },
+  "Erythroid": {
+   "erythroid lineage cell": 15
+  },
+  "Myofibroblast": {
+   "myofibroblast cell": 119
+  },
+  "Granulocyte": {
+   "granulocyte": 29
+  },
+  "Dendritic cell": {
+   "conventional dendritic cell": 181
+  },
+  "Gastric mucus-secreting cell": {
+   "mucus secreting cell": 30
+  }
+ }
+}
