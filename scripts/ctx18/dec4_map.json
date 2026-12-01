@@ -1,0 +1,84 @@
+{
+ "Macrophage": [
+  "macrophage"
+ ],
+ "Fibroblast": [
+  "fibroblast"
+ ],
+ "Hepatocyte": [
+  "hepatocyte"
+ ],
+ "T cell": [
+  "CD4-positive, alpha-beta T cell",
+  "CD8-positive, alpha-beta T cell"
+ ],
+ "Endothelial cell": [
+  "endothelial cell of vascular tree",
+  "capillary endothelial cell",
+  "blood vessel endothelial cell"
+ ],
+ "AT2 cell": [
+  "type II pneumocyte"
+ ],
+ "AT1 cell": [
+  "type I pneumocyte"
+ ],
+ "Smooth muscle cell": [
+  "smooth muscle cell"
+ ],
+ "Oligodendrocyte": [
+  "Oligodendrocyte"
+ ],
+ "Oligodendrocyte precursor cell": [
+  "Oligodendrocyte precursor"
+ ],
+ "Microglia": [
+  "Microglia"
+ ],
+ "Astrocyte": [
+  "Astrocyte"
+ ],
+ "Inhibitory neuron": [
+  "CGE interneuron",
+  "MGE interneuron"
+ ],
+ "Neuron": [
+  "neuron"
+ ],
+ "Ciliated cell": [
+  "ciliated cell"
+ ],
+ "Plasma cell": [
+  "plasma cell"
+ ],
+ "B cell": [
+  "B cell"
+ ],
+ "Goblet cell": [
+  "goblet cell"
+ ],
+ "Club cell": [
+  "club cell"
+ ],
+ "Mast cell": [
+  "mast cell"
+ ],
+ "Megakaryocyte": [
+  "megakaryocyte"
+ ],
+ "Erythroid": [
+  "erythroid lineage cell"
+ ],
+ "Myofibroblast": [
+  "myofibroblast cell"
+ ],
+ "Granulocyte": [
+  "granulocyte"
+ ],
+ "Dendritic cell": [
+  "conventional dendritic cell"
+ ],
+ "Gastric mucus-secreting cell": [
+  "mucus secreting cell"
+ ]
+}
