@@ -1,0 +1,19 @@
+{
+ "doc": "Post hoc (2026-12-04, mock review): paired 1-Mb block-bootstrap CI (2,000, seed 0) of Top-1 for the strongest-end rule\n(G8) minus random choice (expected value per group) on the 153 eligible H1 test groups.  Frozen labels; no refit.\n",
+ "n_groups": 153,
+ "top1_G8": 0.8496732026143791,
+ "random": 0.37433672621404057,
+ "diff": 0.4753364764003385,
+ "ci95": [
+  0.38295825804860006,
+  0.5580589454017013
+ ],
+ "ci95_G8": [
+  0.7646854575163399,
+  0.9253754519328822
+ ],
+ "ci95_random": [
+  0.326231400277702,
+  0.4279831977129862
+ ]
+}

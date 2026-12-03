@@ -1,0 +1,67 @@
+{
+ "doc": "Post hoc 2026-12-04 (mock review): WTC11 E1 test groups per 1-Mb block and strongest-end (G8) hits; explains wide marginal Top-1 CIs.",
+ "n_groups": 261,
+ "n_blocks": 74,
+ "top": [
+  [
+   "chr6",
+   114,
+   33,
+   0
+  ],
+  [
+   "chr16",
+   65,
+   23,
+   7
+  ],
+  [
+   "chr6",
+   131,
+   11,
+   6
+  ],
+  [
+   "chr2",
+   77,
+   10,
+   10
+  ],
+  [
+   "chr6",
+   14,
+   10,
+   10
+  ],
+  [
+   "chr2",
+   7,
+   8,
+   8
+  ],
+  [
+   "chr10",
+   52,
+   8,
+   8
+  ],
+  [
+   "chr2",
+   67,
+   6,
+   6
+  ],
+  [
+   "chr2",
+   188,
+   6,
+   6
+  ],
+  [
+   "chr10",
+   100,
+   6,
+   6
+  ]
+ ]
+}

@@ -1,0 +1,37 @@
+Round 10 (AUTH paper): new results since round 3, and decisions on format, journal and novelty. The repo is updated: GitHub JiWang-Unige/ncRNA, commit 9cf4551 (docs/auth/e1/RESULT_E1_H1.md, docs/auth/g7/RESULT_TIF.md, docs/auth/paper/SECTION_E0_E05.md, docs/auth/paper/OUTLINE.md). Please read them if your connector can; the key numbers are below in any case.
+
+NEW SINCE ROUND 3 (all pre-registered, frozen before reading, test read once)
+
+1. E1 replicated on H1 (second cell line, FANTOM5 DPI starts, frozen v1 region model). Molecule labels from H1 LRGASP PacBio rep1+rep3, E1 rules unchanged. 153 test groups. Top-1:
+- random 0.374
+- strongest QuantSeq end (G8, zero training) 0.850
+- five-feature within-group model 0.830
+- 18-feature within-group model 0.850
+- frozen region model 0.680
+Region model minus strongest end: -0.170 [-0.272, -0.073] (pre-registered D3: replicated). Within-group model minus strongest end: 0.000 [-0.072, +0.072]; the pre-registered bound needed CI high < +0.05, so D2 failed. The overall pre-registered verdict is therefore INCONCLUSIVE. Every robustness subset agrees in direction: region model -0.13 to -0.18; learning minus strongest end -0.04 to +0.09, all CIs including 0.
+
+2. Independent single-molecule test on K562 (G7, a third cell line and a different chemistry). Truth: TIF-Seq2 5'-3' pairs of the same molecule (GSE140912, UMI-collapsed). Unlinked evidence: FANTOM5 K562 CAGE starts, and ends from 3'T-fill (an independent 3'-end assay from the same study). 260 non-coding test groups:
+- random 0.476
+- strongest 3'T-fill end 0.762 (+0.286 [0.190, 0.363]; Ta met)
+- five-feature within-group model 0.796 (+0.035 [-0.026, +0.091]; Tb not met) -> PARTIAL
+- Including coding loci (4,781 groups), the model gains +0.055 [0.030, 0.078]. The gain comes from geometry: it penalises spans that contain another start, and shorter spans score higher.
+- A reported-only variant ranks ends by the TIF molecules' own marginal 3' counts and reaches 0.954. It is self-inclusive, an upper bound, and not used as a claim.
+- No region model was tested on K562 (no long-read truth).
+
+3. E0/E0.5 (stopped side direction, now one supplementary figure and one short Results subsection):
+- On SIRVs, endpoint-swap decoys (TSS of one isoform + chain of another + TES of a third) are marginally supported at every part, with at least as many end reads as true isoforms. Only 80/1,386 (0.058) have a single CapTrap read spanning the whole model, versus 59/59 true isoforms.
+- In LRGASP WTC11 PacBio submissions, choosing by the reference-match metric (Bambu) recovers 62% fewer molecule-confirmed lncRNA models than Spectra [0.55, 0.69]. Linkage precision is equal (0.312 vs 0.308), and the difference is output volume (853 vs 2,276 models). Protein-coding loci behave the same.
+
+4. 0/1/>=2 linked-read strata reported for WTC11, H1 and K562. Ends with a single read are 5-8% of candidates and do not change any ranking.
+
+CROSS-CELL SUMMARY (strongest end - random; learning - strongest end; region model - strongest end)
+- WTC11: +0.44; +0.004 [-0.010, 0.020] (post hoc vs G8); -0.096 [-0.165, -0.040]
+- H1: +0.48; 0.000 [-0.072, 0.072]; -0.170 [-0.272, -0.073]
+- K562: +0.29; +0.035 [-0.026, 0.091]; not tested
+
+QUESTIONS
+Q1. Is this now enough for a complete short paper? Should it be a letter-type article or a standard short research paper? Assume the author wants to finish now, with no new data types.
+Q2. The author's target is a JCR Q1 journal. Please give an honest probability for 4-6 concrete journals, for example NAR, Genome Biology, Bioinformatics, Briefings in Bioinformatics, RNA, NAR Genomics and Bioinformatics, BMC Bioinformatics. Then give a recommended submission order.
+Q3. Novelty. The obvious objection is that TIF-seq (2013) and TIF-Seq2 (2020) already showed that separately measured ends cannot define transcript structures. What is the single claim that survives this objection? Please propose the title and a two-sentence abstract core. My current candidate: "Across three cell lines and two single-molecule technologies, a zero-training rule that picks the strongest end recovers most molecule-level pairings; learned models add at most a few points, and models trained for locus-level detection are consistently worse at pairing. Improved locus-level detection therefore does not transfer to transcript-unit definition."
+Q4. How should the H1 INCONCLUSIVE and K562 PARTIAL verdicts be written so they are honest but not self-defeating? Is pooling the three cell lines in a meta-analysis acceptable if it is labelled post hoc?
+Q5. What is still missing for submission? Please separate must-have from nice-to-have, and say what should be cut.

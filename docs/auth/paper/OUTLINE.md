@@ -1,3 +1,5 @@
+> **已作废（2026-12-04）**：按 ChatGPT 第 10 轮建议整体重写，现行稿件见 `manuscript/MS_en.md`（中文审阅版 `manuscript/MS_zh.md`），改动见 `manuscript/CHANGES_改动清单.md`。本文件只作历史记录。
+
 # 文章提纲（定稿 v1，2026-11-24）
 
 > 类型：NAR Genomics and Bioinformatics，Standard Paper（原创研究文章，分析类）。备选：BMC Bioinformatics。

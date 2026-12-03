@@ -98,3 +98,7 @@
 - FANTOM5 没有提供 md5；本地 md5 记在 ont `data/tifseq2/fantom5/MD5SUMS`。
 - G8T 的自我包含问题，写计划时没有意识到（计划第 5 节说它能区分两种效应，这个说法不对）。结果只报告，不进判定，也不作为论据。
 - K562 的组平均只有 4.8 个候选终点，随机基线 0.476，比两个 PacBio 数据集高。所以只比较数据集内部的差，不比绝对值。
+
+## 补记（2026-12-04）：TIF-Seq2 边界表是否用 3′T-fill 过滤过
+
+ChatGPT 第 10 轮要求核对。GEO 系列 SOFT 文件（`GSE140912_family.soft.gz`，ont `data/tifseq2/geo_soft/`，md5 见同目录）里的 data processing 说明：TIF-Seq2 读段对用 STAR 比对，只保留同一条染色体上唯一比对的读段对，再按 UMI 去除 PCR 重复（允许 UMI 错配 1 bp、起点偏移 1 bp）；3′T-fill 单独修剪、比对；最后用同一个脚本分别提取 TIF-Seq2 两端和 3′T-fill 的 3′ 端并计数。**没有提到用 3′T-fill 过滤或校正 TIF-Seq2 的边界**。两者是同一批 RNA 样本（A-ctrl、B-ctrl）做的不同文库，所以讨论里「3′ 端数据与分子标签来自同一项研究」的局限照旧保留。已在 Methods M4-2 补一句。
