@@ -1,0 +1,75 @@
+{
+ "feasibility": {
+  "train_groups": 421,
+  "gate_train_min": 100,
+  "gate_pass": true,
+  "train_groups_per_chrom": {
+   "chr1": 54,
+   "chr3": 31,
+   "chr4": 24,
+   "chr5": 39,
+   "chr7": 55,
+   "chr8": 26,
+   "chr11": 21,
+   "chr14": 8,
+   "chr15": 18,
+   "chr17": 45,
+   "chr19": 44,
+   "chr21": 20,
+   "chrX": 13,
+   "chr18": 23
+  },
+  "cage_lib_tags": [
+   3125820,
+   3586753,
+   4184396
+  ],
+  "coord_check": {
+   "frac_molecules_within_0nt": 0.5510697193639776,
+   "frac_molecules_within_2nt": 0.713871366226944,
+   "frac_molecules_within_10nt": 0.9131937467556567,
+   "frac_molecules_within_50nt": 0.9586544100752696,
+   "frac_molecules_within_100nt": 0.9615901011774893,
+   "frac_molecules_within_1000nt": 0.9729909124521826
+  }
+ },
+ "n_groups_train": 421,
+ "loco_top1": {
+  "random": 0.5100386483403111,
+  "E0": 0.6935866983372921,
+  "G8": 0.7387173396674585,
+  "E2t": 0.8242280285035629,
+  "G8T": 0.9216152019002375
+ },
+ "E0_K_loco": {
+  "chr1": 1,
+  "chr3": 1,
+  "chr4": 1,
+  "chr5": 1,
+  "chr7": 1,
+  "chr8": 1,
+  "chr11": 1,
+  "chr14": 1,
+  "chr15": 1,
+  "chr17": 1,
+  "chr19": 1,
+  "chr21": 1,
+  "chrX": 1,
+  "chr18": 1
+ },
+ "E0_K_final": 1,
+ "coef_standardised": {
+  "log_signal": 1.0960889521146604,
+  "log_len": -0.37793421190130133,
+  "end_rank": 0.027468102196803786,
+  "log_ends_inside": -0.5273043538417489,
+  "log_starts_inside": -1.3371773452407865
+ },
+ "converged": true,
+ "group_stats": {
+  "cand_mean": 4.983372921615202,
+  "supported_mean": 2.5201900237529693,
+  "frac_2plus_supported": 0.6080760095011877
+ },
+ "seconds": 23.6
+}

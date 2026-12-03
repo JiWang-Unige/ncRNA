@@ -1,0 +1,59 @@
+FROZEN ok: 12
+labels chr2
+labels chr6
+labels chr10
+labels chr16
+labels chr22
+labels chr9
+labels chr12
+labels chr13
+labels chr20
+/home/ji/ncrna-annot/scripts/auth/e1h1.py:175: RuntimeWarning: invalid value encountered in divide
+  acc = {m: S[:, j + 1] / S[:, 0] for j, m in enumerate(METHODS)}
+{
+ "verdict": {
+  "overall": "INCONCLUSIVE",
+  "D1": "INCONCLUSIVE",
+  "D2_learning_not_above_strongest_end": false,
+  "D3_region_model_below_strongest_end": true,
+  "baseline": "E2",
+  "E3-B": {
+   "diff": -0.15032679738562094,
+   "ci95": [
+    -0.2500374251497006,
+    -0.05951597744360908
+   ]
+  },
+  "E4-B": {
+   "diff": 0.019607843137254832,
+   "ci95": [
+    -0.03311810154525381,
+    0.08056052696992282
+   ]
+  },
+  "E4-G8": {
+   "diff": 0.0,
+   "ci95": [
+    -0.07194388489208633,
+    0.07237959887583024
+   ]
+  },
+  "E3-G8": {
+   "diff": -0.16993464052287577,
+   "ci95": [
+    -0.27206007402961174,
+    -0.07284213252432568
+   ]
+  }
+ },
+ "top1": {
+  "E0": 0.5163398692810458,
+  "E1": 0.33986928104575165,
+  "E2": 0.8300653594771242,
+  "G8": 0.8496732026143791,
+  "E3": 0.6797385620915033,
+  "E4": 0.8496732026143791
+ },
+ "n": 153,
+ "random": 0.37433672621404057
+}

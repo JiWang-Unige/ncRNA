@@ -1,0 +1,9 @@
+{
+ "scripts/auth/g7_tif.py": "22bab23987d4ccb15686a1852329d795966d111a6c5ea5a09e213bdcdd7e2b2b",
+ "scripts/auth/v1_lib.py": "e19b77f22bcf692a0164d0822f70db5cd8969f02f3de770a15b8e30e2122eb0f",
+ "scripts/auth/v1_check.py": "503300a548524960092f2661ceea9fce1dbf2efb5081d1b550e7d9df736466fe",
+ "scripts/auth/auth_lib.py": "f25c0e02757b94ff22359245edbf7ed17df92e92a2d6f61695eede8515005389",
+ "docs/auth/g7/PLAN_TIF.md": "4758523f6f9347e0917acef94cefc41715c0c7d2b5db6075dfd15a2dd3cd2508",
+ "outputs/AUTH_G7/dev/MODEL.json": "5ee288dfd12dd17e520b15e40199f4e6148468cd7e40e58e5183370e4525c81f",
+ "outputs/AUTH_G7/dev/DEV.json": "6025094913c6787661d3f913590462abf9cadbbbe3457117b9d7bf48d1f6ba02"
+}
