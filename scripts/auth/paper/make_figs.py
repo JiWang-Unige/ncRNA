@@ -3,7 +3,8 @@
   make_figs.py <data dir> <out dir>
 Main: Fig1 locus-level discrimination (WTC11); Fig2 molecule-level pairing in WTC11 and the locus/molecule discordance;
 Fig3 pairing effects in WTC11, H1 and K562; Fig4 marginal support versus joint molecular structure (SIRV decoys, two loci).
-Supplementary: FigS1 H1 locus-level transfer; FigS2 pairing robustness; FigS3 linked-molecule strata; FigS4 LRGASP audit.
+Supplementary: FigS1 H1 locus-level transfer; FigS2 pairing robustness; FigS3 linked-molecule strata; FigS4 LRGASP audit;
+FigS5 depth sensitivity of the molecule labels (post hoc analyses A + C + D, docs/auth/acd/).
 """
 import json
 import os
@@ -183,34 +184,48 @@ def fig2():
     ax.set_title("molecule-level pairing", loc="left")
     clean(ax, "x")
     letter(ax, "b", x=-0.55)
-    ax = fig.add_subplot(gs[1, 1])
+    Dd = J("ACD_RESULT.json")["D"]["WTC11"]
+    sub = gs[1, 1].subgridspec(2, 1, hspace=0.75)
     t = P["test"]["G11_candidates"]
-    a, b, c, d = t["s50_and_supported"], t["s50_not_supported"], t["supported_not_s50"], t["neither"]
-    M = np.array([[a, b], [c, d]], float)
-    ax.imshow(M / M.sum(), cmap="Blues", vmin=0, vmax=0.6)
-    for (i, j), val in np.ndenumerate(M):
-        ax.text(j, i, f"{int(val):,}", ha="center", va="center", fontsize=7, color=INK if M[i, j] / M.sum() < 0.35 else "white")
-    ax.set_xticks([0, 1])
-    ax.set_xticklabels(["≥ 2 linking\nmolecules", "< 2"], fontsize=6.2)
-    ax.set_yticks([0, 1])
-    ax.set_yticklabels(["matches a\ntruth locus", "does not"], fontsize=6.2)
-    ax.set_title(f"same {int(M.sum()):,} candidate ends", loc="left")
-    letter(ax, "c", x=-0.55)
+    tt = Dd["tx100"]["candidates"]
+    for r, (cells, rowlab) in enumerate((((t["s50_and_supported"], t["s50_not_supported"], t["supported_not_s50"], t["neither"]), "truth locus"),
+                                         ((tt["match_and_supported"], tt["match_not_supported"], tt["supported_not_match"], tt["neither"]), "truth transcript"))):
+        ax = fig.add_subplot(sub[r, 0])
+        a, b, c, d = cells
+        M = np.array([[a, b], [c, d]], float)
+        ax.imshow(M / M.sum(), cmap="Blues", vmin=0, vmax=0.6, aspect="auto")
+        for (i, j), val in np.ndenumerate(M):
+            ax.text(j, i, f"{int(val):,}", ha="center", va="center", fontsize=6.2, color=INK if M[i, j] / M.sum() < 0.35 else "white")
+        ax.set_xticks([0, 1])
+        ax.set_xticklabels(["≥ 2 linking\nmolecules", "< 2"] if r == 1 else ["", ""], fontsize=6.0)
+        ax.set_yticks([0, 1])
+        ax.set_yticklabels([f"matches a\n{rowlab}", "does not"], fontsize=5.8)
+        ax.tick_params(length=0)
+        if r == 0:
+            ax.set_title(f"same {int(M.sum()):,} candidate ends", loc="left")
+            letter(ax, "c", x=-0.75, y=1.12)
+        else:
+            ax.set_title("both ends within 100 nt", loc="left", fontsize=6.0, color=INK2)
     ax = fig.add_subplot(gs[1, 2])
     g = X["G11_paired"]
-    for i, key in enumerate(("s50_rate", "supported_rate")):
-        r = g[key]
+    tr = Dd["tx100"]
+    cats = [g["s50_rate"],
+            {"E2": tr["match_rate"]["E2"], "E3": tr["match_rate"]["E3"], "diff": tr["paired_match"]["E3-E2"]["diff"],
+             "ci95": tr["paired_match"]["E3-E2"]["ci95"]},
+            g["supported_rate"]]
+    for i, r in enumerate(cats):
         ax.plot([i - 0.13, i + 0.13], [r["E2"], r["E3"]], color=LGRAY, lw=1, zorder=1)
         ax.plot(i - 0.13, r["E2"], "o", color=BLUE, ms=5, mec="white", mew=0.5, zorder=3, label="5-feature model" if i == 0 else None)
         ax.plot(i + 0.13, r["E3"], "o", color=ORANGE, ms=5, mec="white", mew=0.5, zorder=3, label="locus-level model" if i == 0 else None)
-        ax.text(i, 0.93, f"{r['diff']:+.3f}\n[{r['ci95'][0]:+.3f}, {r['ci95'][1]:+.3f}]", ha="center", fontsize=5.6, color=INK2)
-    ax.set_xticks([0, 1])
-    ax.set_xticklabels(["top end matches\na truth locus", "top end is\nmolecule-supported"], fontsize=6)
-    ax.set_xlim(-0.5, 1.5)
-    ax.set_ylim(0.4, 1.02)
+        ax.text(i, 1.0, f"{r['diff']:+.3f}\n[{r['ci95'][0]:+.3f},\n{r['ci95'][1]:+.3f}]", ha="center", va="bottom", fontsize=5.2, color=INK2)
+    ax.set_xticks([0, 1, 2])
+    ax.set_xticklabels(["top end:\nlocus\nmatch", "transcript\nmatch", "molecule-\nsupported"], fontsize=5.8)
+    ax.set_xlim(-0.5, 2.5)
+    lo = min(min(r["E2"], r["E3"]) for r in cats)
+    ax.set_ylim(max(0.0, lo - 0.12), 1.0)
     ax.set_ylabel("fraction of start groups")
-    ax.set_title("same 261 groups", loc="left")
-    ax.legend(fontsize=5.6, loc="center left", handletextpad=0.2)
+    ax.set_title("same 261 groups", loc="left", y=1.13)
+    ax.legend(fontsize=5.4, loc="upper left", handletextpad=0.2)
     clean(ax)
     letter(ax, "d", x=-0.35)
     save(fig, "Fig2")
@@ -219,12 +234,14 @@ def fig2():
 # ------------------------------------------------------------------ Fig. 3
 def fig3():
     W, H, K, P2 = J("E1_G8CI.json"), J("H1_RESULT.json"), J("K562_RESULT.json"), J("POSTHOC2.json")
+    AK = J("ACD_RESULT.json")["A"]["main"]
     fig = plt.figure(figsize=(7.2, 3.5))
     gs = fig.add_gridspec(1, 2, width_ratios=[1.0, 0.72], wspace=1.05, left=0.07, right=0.985, top=0.83, bottom=0.14)
     ax = fig.add_subplot(gs[0, 0])
     cells = [("WTC11 · PacBio\n261 groups", W["top1"], W["ci95"], "E4", "E3"),
              ("H1 · PacBio\n153 groups", {**H["main"]["top1"], "random": H["main"]["random"]}, {**H["main"]["ci95"], "random": J("H1_G8_RANDOM.json")["ci95_random"]}, "E4", "E3"),
-             ("K562 · TIF-Seq2\n260 groups", {**K["main"]["top1"], "random": K["main"]["random"]}, K["main"]["ci95"], "E2t", None)]
+             ("K562 · TIF-Seq2\n260 groups", {**K["main"]["top1"], "random": K["main"]["random"], "V1": AK["top1"]["V1"]},
+              {**K["main"]["ci95"], "V1": AK["ci95"]["V1"]}, "E2t", "V1")]
     meths = [("random", "random", LGRAY), ("G8", "strongest end", BLUE), ("learn", "learned within start", AQUA), ("region", "locus-level model", ORANGE)]
     for k, (lab, top, ci, ml, mr) in enumerate(cells):
         for j, (key, mlab, col) in enumerate(meths):
@@ -237,7 +254,7 @@ def fig3():
             ax.bar(x, v, 0.8, color=col, lw=0, zorder=2, label=mlab if k == 0 else None)
             if m in ci:
                 ax.plot([x, x], ci[m], color=INK, lw=0.7, zorder=3)
-            ax.text(x, (ci[m][1] if m in ci else v) + 0.02, f"{v:.2f}", ha="center", fontsize=5.5, color=INK2)
+            ax.text(x, (ci[m][1] if m in ci else v) + 0.02 + (0.04 if j == 2 else 0), f"{v:.2f}", ha="center", fontsize=5.5, color=INK2)
         ax.text(k * 5 + 1.5, -0.06, lab, ha="center", va="top", fontsize=6.3)
     ax.set_xticks([])
     ax.set_ylim(0, 1.0)
@@ -253,7 +270,7 @@ def fig3():
             ("WTC11", W["paired"]["E4-G8"], AQUA), ("H1", H["main"]["paired"]["E4-G8"], AQUA), ("K562", K["main"]["paired"]["E2t-G8"], AQUA),
             ("K562, coding loci included", Kc, AQUA),
             ("locus-level model − strongest end", None, ORANGE),
-            ("WTC11", W["paired"]["E3-G8"], ORANGE), ("H1", H["main"]["paired"]["E3-G8"], ORANGE)]
+            ("WTC11", W["paired"]["E3-G8"], ORANGE), ("H1", H["main"]["paired"]["E3-G8"], ORANGE), ("K562", AK["paired"]["V1-G8"], ORANGE)]
     h1_gr = {k: J("H1_G8_RANDOM.json")[k] for k in ("diff", "ci95")}
     ys = np.arange(len(rows))[::-1]
     ax.axvspan(-0.05, 0.05, color=GRID, zorder=0)
@@ -476,9 +493,53 @@ def figS4():
     save(fig, "FigS4")
 
 
+def figS5():
+    """Depth sensitivity of the molecule labels (post hoc C): down-sampling, pooled replicates, relative labels."""
+    C = J("ACD_RESULT.json")["C"]
+    sets = (("WTC11 · PacBio", "WTC11", "E4", "E3"), ("H1 · PacBio", "H1", "E4", "E3"), ("K562 · TIF-Seq2", "K562", "E2t", "V1"))
+    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.7), sharey=True,
+                            gridspec_kw={"wspace": 0.12, "left": 0.08, "right": 0.99, "top": 0.8, "bottom": 0.24})
+    for ax, (title, key, learn, locus) in zip(axs, sets):
+        R = C[key]
+        xs, labs = [], []
+        cols = [("G8-random", "strongest end − random", BLUE), (f"{learn}-G8", "learned within start − strongest end", AQUA),
+                (f"{locus}-G8", "locus-level model − strongest end", ORANGE)]
+        pos = [("0.25", "25%"), ("0.5", "50%"), ("full", "100%")]
+        if "C1b_pooled" in R:
+            pos.append(("pooled", "pooled\nreplicates"))
+        pos.append(("rel", "relative\nlabels"))
+        ax.axhspan(-0.05, 0.05, color=GRID, zorder=0)
+        ax.axhline(0, color=INK2, lw=0.6)
+        for j, (k, lab, col) in enumerate(cols):
+            pts = []
+            for i, (pk, _) in enumerate(pos):
+                x = i + (j - 1) * 0.16
+                if pk in ("0.25", "0.5"):
+                    a = R["C1"][pk]["summary"][k]
+                    v, lo, hi = a["mean"], a["p2_5"], a["p97_5"]
+                else:
+                    src = R["full"] if pk == "full" else R["C1b_pooled"] if pk == "pooled" else R["C2"]["frac0.1_cov30"]
+                    d = src["paired"][k]
+                    v, (lo, hi) = d["diff"], d["ci95"]
+                ax.plot([x, x], [lo, hi], color=col, lw=1.1, zorder=2)
+                ax.plot(x, v, "o", color=col, ms=3.8, mec="white", mew=0.4, zorder=3, label=lab if (i == 0 and key == "WTC11") else None)
+                if pk in ("0.25", "0.5", "full"):
+                    pts.append((x, v))
+            ax.plot([p[0] for p in pts], [p[1] for p in pts], color=col, lw=0.7, alpha=0.6, zorder=1)
+        ax.set_xticks(range(len(pos)))
+        ax.set_xticklabels([p[1] for p in pos], fontsize=5.8)
+        n = [R["C1"]["0.25"]["summary"]["n_groups_mean"], R["C1"]["0.5"]["summary"]["n_groups_mean"], R["full"]["n_groups"]]
+        ax.set_title(f"{title}\ngroups: {n[0]:.0f} / {n[1]:.0f} / {n[2]} at 25 / 50 / 100%", loc="left", fontsize=6.2)
+        ax.set_xlabel("label depth", fontsize=6.2)
+        clean(ax)
+    axs[0].set_ylabel("Top-1 difference")
+    fig.legend(*axs[0].get_legend_handles_labels(), fontsize=6, ncol=3, loc="upper center", bbox_to_anchor=(0.53, 1.0), frameon=False)
+    save(fig, "FigS5")
+
+
 if __name__ == "__main__":
     D, OUT = sys.argv[1], sys.argv[2]
     os.makedirs(OUT, exist_ok=True)
-    for f in (fig1, fig2, fig3, fig4, figS1, figS2, figS3, figS4):
+    for f in (fig1, fig2, fig3, fig4, figS1, figS2, figS3, figS4, figS5):
         f()
         print("ok", f.__name__, flush=True)

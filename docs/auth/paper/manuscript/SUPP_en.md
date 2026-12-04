@@ -10,6 +10,8 @@
 
 [[FIGS4]]
 
+[[FIGS5]]
+
 ## Supplementary Tables
 
 [[TABLES1]]
@@ -19,6 +21,8 @@
 [[TABLES3]]
 
 [[TABLES4]]
+
+[[TABLES5]]
 
 ## Supplementary Note 1. Earlier sequence-based models
 
@@ -37,3 +41,5 @@
 {FS3} **Supplementary Fig. S3 | Candidate ends by number of linking molecules.** For each method, the fraction of groups whose top-ranked end is linked by at least two, one or no molecules. Titles give the number of candidate ends in each class.
 
 {FS4} **Supplementary Fig. S4 | Molecule-confirmed models among LRGASP submissions.** Each point is one of eleven WTC11 cDNA-PacBio submissions at loci with ambiguous pairing; point size scales with linkage precision. Orange, the submission ranked first by the reference-match metric; blue, the submission recovering most molecule-confirmed models.
+
+{FS5} **Supplementary Fig. S5 | Molecule-level pairing with shallower, deeper and relative molecular labels (post hoc).** Differences in Top-1 accuracy between the strongest-end rule and random choice (blue), a within-start model and the strongest-end rule (green) and the frozen locus-level model and the strongest-end rule (orange). At 25% and 50%, each read or molecule was kept at random (20 resamples; points are means and bars the 2.5th–97.5th percentiles of the resamples); at full depth, with pooled replicates and with relative labels (supported, at least 10% of the molecules starting at the start; competing, none, with at least 30 such molecules), bars are 95% confidence intervals from 1-Mb block resampling. The shaded band marks ±5 points. Titles give the mean number of eligible groups at each depth.

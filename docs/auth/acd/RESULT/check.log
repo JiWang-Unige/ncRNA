@@ -1,0 +1,25 @@
+{
+ "triggered": [
+  "log_quant_signal"
+ ],
+ "smd": {
+  "log_cage": 0.35,
+  "n_samples": 0.14,
+  "log_width": -0.08,
+  "mode_share": -0.28,
+  "log_anti": 0.09,
+  "cgi": -0.03,
+  "gc500": -0.1,
+  "quant_nrep": 0.76,
+  "log_quant_signal": 1.11,
+  "a_down20": 0.75,
+  "pas_hex": 0.16,
+  "end_rank": -0.47,
+  "log_len": 0.0,
+  "log_cage_inside": -0.13,
+  "log_quant_inside": -0.39,
+  "pc_same": 0.0,
+  "pc_anti": -0.01,
+  "repeat_frac": 0.09
+ }
+}
