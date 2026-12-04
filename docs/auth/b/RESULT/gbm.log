@@ -1,0 +1,36 @@
+wtc11 LOC-G-gbm LOCO 27.1 s
+wtc11 LOC-W-gbm LOCO 4.5 s
+wtc11 END-G-gbm LOCO 21.3 s
+wtc11 END-W-gbm LOCO 3.3 s
+wtc11 MOL-G-gbm LOCO 3.1 s
+wtc11 MOL-W-gbm LOCO 3.5 s
+wtc11 LOCtw-G-gbm LOCO 3.7 s
+wtc11 LOC-G-gbm final {'rows': 610159, 'pos': 11841, 'trees': 300}
+wtc11 LOC-W-gbm final {'rows': 21113, 'pos': 9325, 'trees': 300}
+wtc11 END-G-gbm final {'rows': 610159, 'pos': 748, 'trees': 300}
+wtc11 END-W-gbm final {'rows': 3210, 'pos': 606, 'trees': 300}
+wtc11 MOL-G-gbm final {'rows': 8294, 'pos': 1987, 'trees': 300}
+wtc11 MOL-W-gbm final {'rows': 8294, 'pos': 1987, 'trees': 300}
+wtc11 LOCtw-G-gbm final {'rows': 17840, 'pos': 11841, 'trees': 300}
+wtc11 cp:LOC-G-gbm final {'rows': 8294, 'pos': 2688, 'trees': 300}
+wtc11 cp:LOC-W-gbm final {'rows': 4724, 'pos': 2532, 'trees': 300}
+wtc11 cp:END-G-gbm final {'rows': 8294, 'pos': 339, 'trees': 300}
+wtc11 cp:END-W-gbm final {'rows': 2093, 'pos': 339, 'trees': 300}
+wtc11 cp:MOL-G-gbm final {'rows': 8294, 'pos': 1987, 'trees': 300}
+wtc11 cp:MOL-W-gbm final {'rows': 8294, 'pos': 1987, 'trees': 300}
+wtc11 cp:LOCtw-G-gbm final {'rows': 2706, 'pos': 2688, 'trees': 300}
+h1 LOC-G-gbm LOCO 9.2 s
+h1 LOC-W-gbm LOCO 2.7 s
+h1 END-G-gbm LOCO 9.9 s
+h1 END-W-gbm LOCO 2.2 s
+h1 MOL-G-gbm LOCO 2.6 s
+h1 MOL-W-gbm LOCO 2.8 s
+h1 LOCtw-G-gbm LOCO 3.2 s
+h1 LOC-G-gbm final {'rows': 216981, 'pos': 2282, 'trees': 300}
+h1 LOC-W-gbm final {'rows': 2766, 'pos': 1483, 'trees': 300}
+h1 END-G-gbm final {'rows': 216981, 'pos': 320, 'trees': 300}
+h1 END-W-gbm final {'rows': 1224, 'pos': 259, 'trees': 300}
+h1 MOL-G-gbm final {'rows': 2473, 'pos': 825, 'trees': 300}
+h1 MOL-W-gbm final {'rows': 2473, 'pos': 825, 'trees': 300}
+h1 LOCtw-G-gbm final {'rows': 7324, 'pos': 2282, 'trees': 300}
+GBM_EXIT 0

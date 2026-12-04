@@ -1,0 +1,32 @@
+wtc11 pairing {'G8': 0.705, 'E3': 0.609, 'E4': 0.709, 'LOC-G-lin': 0.268, 'LOC-G-gbm': 0.391, 'LOC-W-lin': 0.571, 'LOC-W-gbm': 0.429, 'END-G-lin': 0.651, 'END-G-gbm': 0.674, 'END-W-lin': 0.716, 'END-W-gbm': 0.682, 'MOL-G-lin': 0.693, 'MOL-G-gbm': 0.816, 'MOL-W-lin': 0.709, 'MOL-W-gbm': 0.736, 'LOCtw-G-lin': 0.609, 'LOCtw-G-gbm': 0.333, 'cp:LOC-G-lin': 0.261, 'cp:LOC-G-gbm': 0.425, 'cp:LOC-W-lin': 0.559, 'cp:LOC-W-gbm': 0.421, 'cp:END-G-lin': 0.663, 'cp:END-G-gbm': 0.621, 'cp:END-W-lin': 0.709, 'cp:END-W-gbm': 0.678, 'cp:MOL-G-lin': 0.693, 'cp:MOL-G-gbm': 0.816, 'cp:MOL-W-lin': 0.709, 'cp:MOL-W-gbm': 0.736, 'cp:LOCtw-G-lin': 0.31, 'cp:LOCtw-G-gbm': 0.41}
+wtc11 locus chr2
+wtc11 locus chr6
+wtc11 locus chr10
+wtc11 locus chr16
+wtc11 locus chr22
+wtc11 {"B1": "OBJECTIVE", "B2": "UNCLEAR", "B3": "DEFICIT", "B4": "UNCLEAR"}
+h1 pairing {'G8': 0.85, 'E3': 0.68, 'E4': 0.85, 'LOC-G-lin': 0.556, 'LOC-G-gbm': 0.647, 'LOC-W-lin': 0.699, 'LOC-W-gbm': 0.654, 'END-G-lin': 0.765, 'END-G-gbm': 0.686, 'END-W-lin': 0.817, 'END-W-gbm': 0.784, 'MOL-G-lin': 0.882, 'MOL-G-gbm': 0.908, 'MOL-W-lin': 0.85, 'MOL-W-gbm': 0.869, 'LOCtw-G-lin': 0.595, 'LOCtw-G-gbm': 0.562}
+h1 locus chr2
+h1 locus chr6
+h1 locus chr10
+h1 locus chr16
+h1 locus chr22
+h1 locus chr9
+h1 locus chr12
+h1 locus chr13
+h1 locus chr20
+h1 {"B1": "OBJECTIVE", "B2": "UNCLEAR", "B3": "UNCLEAR", "B4": "NO_COST"}
+{
+ "wtc11": {
+  "B1": "OBJECTIVE",
+  "B2": "UNCLEAR",
+  "B3": "DEFICIT",
+  "B4": "UNCLEAR"
+ },
+ "h1": {
+  "B1": "OBJECTIVE",
+  "B2": "UNCLEAR",
+  "B3": "UNCLEAR",
+  "B4": "NO_COST"
+ }
+}

@@ -24,6 +24,8 @@
 
 [[TABLES5]]
 
+[[TABLES6]]
+
 ## Supplementary Note 1. Earlier sequence-based models
 
 {SN1-1} Before the analyses reported here, we tested whether a DNA-sequence model of lncRNA structure could add to unlinked end evidence. On four chromosomes held out from all model training (chr9, 12, 13 and 20; 165 truth loci), the evidence rule reached a recall of 0.436 and a precision among decided units of 0.220. Filtering its units with the sequence model left recall unchanged and raised precision to 0.225. The filter removed 551 units, 530 of which overlapped protein-coding transcripts; a same-strand mask of GENCODE protein-coding genes reproduces this effect without any sequence model and is used throughout the present study. These chromosomes are not part of the main analyses except as additional test chromosomes in H1.

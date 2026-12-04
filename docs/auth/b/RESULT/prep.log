@@ -1,0 +1,30 @@
+wtc11 chr1 101469 groups 95 tx+ 124
+wtc11 chr3 54316 groups 126 tx+ 66
+wtc11 chr4 42747 groups 64 tx+ 91
+wtc11 chr5 54784 groups 33 tx+ 49
+wtc11 chr7 43440 groups 58 tx+ 55
+wtc11 chr8 35046 groups 25 tx+ 55
+wtc11 chr11 52715 groups 46 tx+ 74
+wtc11 chr14 34923 groups 17 tx+ 30
+wtc11 chr15 36066 groups 36 tx+ 43
+wtc11 chr17 55542 groups 39 tx+ 57
+wtc11 chr19 60626 groups 68 tx+ 53
+wtc11 chr21 9968 groups 9 tx+ 18
+wtc11 chrX 15504 groups 57 tx+ 13
+wtc11 chr18 13013 groups 15 tx+ 20
+wtc11 {"rows": 610159, "starts": 78772, "mol_groups": 688, "tx_match": 748, "g_loc": {"rows": 610159, "pos": 11841, "starts": 78772}, "g_loc_cp": {"rows": 8294, "pos": 2688, "starts": 688}, "w_loc": {"rows": 21113, "pos": 9325, "starts": 1792}, "w_loc_cp": {"rows": 4724, "pos": 2532, "starts": 376}, "g_end": {"rows": 610159, "pos": 748, "starts": 78772}, "g_end_cp": {"rows": 8294, "pos": 339, "starts": 688}, "w_end": {"rows": 3210, "pos": 606, "starts": 363}, "w_end_cp": {"rows": 2093, "pos": 339, "starts": 177}, "g_mol": {"rows": 8294, "pos": 1987, "starts": 688}, "g_mol_cp": {"rows": 8294, "pos": 1987, "starts": 688}, "w_mol": {"rows": 8294, "pos": 1987, "starts": 688}, "w_mol_cp": {"rows": 8294, "pos": 1987, "starts": 688}, "g_loctw": {"rows": 17840, "pos": 11841, "starts": 5572}, "g_loctw_cp": {"rows": 2706, "pos": 2688, "starts": 411}}
+h1 chr1 33962 groups 33 tx+ 36
+h1 chr3 17543 groups 24 tx+ 15
+h1 chr4 12470 groups 25 tx+ 34
+h1 chr5 17481 groups 22 tx+ 18
+h1 chr7 14827 groups 32 tx+ 28
+h1 chr8 11882 groups 17 tx+ 33
+h1 chr11 19858 groups 15 tx+ 23
+h1 chr14 12376 groups 6 tx+ 7
+h1 chr15 10077 groups 11 tx+ 19
+h1 chr17 21767 groups 39 tx+ 41
+h1 chr19 27279 groups 31 tx+ 34
+h1 chr21 3535 groups 4 tx+ 11
+h1 chrX 9250 groups 9 tx+ 9
+h1 chr18 4674 groups 14 tx+ 12
+h1 {"rows": 216981, "starts": 35023, "mol_groups": 282, "tx_match": 320, "g_loc": {"rows": 216981, "pos": 2282, "starts": 35023}, "g_loc_cp": {"rows": 2473, "pos": 921, "starts": 282}, "w_loc": {"rows": 2766, "pos": 1483, "starts": 331}, "w_loc_cp": {"rows": 1340, "pos": 798, "starts": 143}, "g_end": {"rows": 216981, "pos": 320, "starts": 35023}, "g_end_cp": {"rows": 2473, "pos": 201, "starts": 282}, "w_end": {"rows": 1224, "pos": 259, "starts": 156}, "w_end_cp": {"rows": 967, "pos": 201, "starts": 107}, "g_mol": {"rows": 2473, "pos": 825, "starts": 282}, "g_mol_cp": {"rows": 2473, "pos": 825, "starts": 282}, "w_mol": {"rows": 2473, "pos": 825, "starts": 282}, "w_mol_cp": {"rows": 2473, "pos": 825, "starts": 282}, "g_loctw": {"rows": 7324, "pos": 2282, "starts": 3070}, "g_loctw_cp": {"rows": 933, "pos": 921, "starts": 175}}

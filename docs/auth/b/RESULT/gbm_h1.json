@@ -1,0 +1,67 @@
+{
+ "lightgbm": "4.7.0",
+ "numpy": "2.4.6",
+ "params": {
+  "n_estimators": 300,
+  "learning_rate": 0.05,
+  "num_leaves": 15,
+  "min_child_samples": 50,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 1.0,
+  "random_state": 0,
+  "deterministic": true,
+  "force_row_wise": true,
+  "verbose": -1
+ },
+ "threads": 8,
+ "loco_seconds": {
+  "LOC-G-gbm": 9.2,
+  "LOC-W-gbm": 2.7,
+  "END-G-gbm": 9.9,
+  "END-W-gbm": 2.2,
+  "MOL-G-gbm": 2.6,
+  "MOL-W-gbm": 2.8,
+  "LOCtw-G-gbm": 3.2
+ },
+ "final": {
+  "LOC-G-gbm": {
+   "rows": 216981,
+   "pos": 2282,
+   "trees": 300
+  },
+  "LOC-W-gbm": {
+   "rows": 2766,
+   "pos": 1483,
+   "trees": 300
+  },
+  "END-G-gbm": {
+   "rows": 216981,
+   "pos": 320,
+   "trees": 300
+  },
+  "END-W-gbm": {
+   "rows": 1224,
+   "pos": 259,
+   "trees": 300
+  },
+  "MOL-G-gbm": {
+   "rows": 2473,
+   "pos": 825,
+   "trees": 300
+  },
+  "MOL-W-gbm": {
+   "rows": 2473,
+   "pos": 825,
+   "trees": 300
+  },
+  "LOCtw-G-gbm": {
+   "rows": 7324,
+   "pos": 2282,
+   "trees": 300
+  }
+ },
+ "seconds": 37.1,
+ "created": "2026-12-04T10:07:34Z"
+}

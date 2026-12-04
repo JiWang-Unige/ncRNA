@@ -1,0 +1,102 @@
+{
+ "lightgbm": "4.7.0",
+ "numpy": "2.4.6",
+ "params": {
+  "n_estimators": 300,
+  "learning_rate": 0.05,
+  "num_leaves": 15,
+  "min_child_samples": 50,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 1.0,
+  "random_state": 0,
+  "deterministic": true,
+  "force_row_wise": true,
+  "verbose": -1
+ },
+ "threads": 8,
+ "loco_seconds": {
+  "LOC-G-gbm": 27.1,
+  "LOC-W-gbm": 4.5,
+  "END-G-gbm": 21.3,
+  "END-W-gbm": 3.3,
+  "MOL-G-gbm": 3.1,
+  "MOL-W-gbm": 3.5,
+  "LOCtw-G-gbm": 3.7
+ },
+ "final": {
+  "LOC-G-gbm": {
+   "rows": 610159,
+   "pos": 11841,
+   "trees": 300
+  },
+  "LOC-W-gbm": {
+   "rows": 21113,
+   "pos": 9325,
+   "trees": 300
+  },
+  "END-G-gbm": {
+   "rows": 610159,
+   "pos": 748,
+   "trees": 300
+  },
+  "END-W-gbm": {
+   "rows": 3210,
+   "pos": 606,
+   "trees": 300
+  },
+  "MOL-G-gbm": {
+   "rows": 8294,
+   "pos": 1987,
+   "trees": 300
+  },
+  "MOL-W-gbm": {
+   "rows": 8294,
+   "pos": 1987,
+   "trees": 300
+  },
+  "LOCtw-G-gbm": {
+   "rows": 17840,
+   "pos": 11841,
+   "trees": 300
+  },
+  "cp:LOC-G-gbm": {
+   "rows": 8294,
+   "pos": 2688,
+   "trees": 300
+  },
+  "cp:LOC-W-gbm": {
+   "rows": 4724,
+   "pos": 2532,
+   "trees": 300
+  },
+  "cp:END-G-gbm": {
+   "rows": 8294,
+   "pos": 339,
+   "trees": 300
+  },
+  "cp:END-W-gbm": {
+   "rows": 2093,
+   "pos": 339,
+   "trees": 300
+  },
+  "cp:MOL-G-gbm": {
+   "rows": 8294,
+   "pos": 1987,
+   "trees": 300
+  },
+  "cp:MOL-W-gbm": {
+   "rows": 8294,
+   "pos": 1987,
+   "trees": 300
+  },
+  "cp:LOCtw-G-gbm": {
+   "rows": 2706,
+   "pos": 2688,
+   "trees": 300
+  }
+ },
+ "seconds": 76.2,
+ "created": "2026-12-04T10:06:56Z"
+}

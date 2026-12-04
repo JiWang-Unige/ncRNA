@@ -2,7 +2,8 @@
 """AUTH manuscript figures from the frozen result files (no analysis is redone).
   make_figs.py <data dir> <out dir>
 Main: Fig1 locus-level discrimination (WTC11); Fig2 molecule-level pairing in WTC11 and the locus/molecule discordance;
-Fig3 pairing effects in WTC11, H1 and K562; Fig4 marginal support versus joint molecular structure (SIRV decoys, two loci).
+Fig3 pairing effects in WTC11, H1 and K562; Fig4 training objective x model form x model family (post hoc analysis B,
+docs/auth/b/); Fig5 marginal support versus joint molecular structure (SIRV decoys, two loci).
 Supplementary: FigS1 H1 locus-level transfer; FigS2 pairing robustness; FigS3 linked-molecule strata; FigS4 LRGASP audit;
 FigS5 depth sensitivity of the molecule labels (post hoc analyses A + C + D, docs/auth/acd/).
 """
@@ -301,7 +302,86 @@ def fig3():
     save(fig, "Fig3")
 
 
-# ------------------------------------------------------------------ Fig. 4
+# ------------------------------------------------------------------ Fig. 4 (post hoc B)
+OBJ_STYLE = (("MOL", "molecule labels", AQUA), ("END", "both ends match a transcript", VIOLET),
+             ("LOCtw", "locus labels, published model", ORANGE), ("LOC", "locus labels, supported vs rest", MAGENTA))
+FORM_LAB = {"G": "global", "W": "within start"}
+
+
+def fig4():
+    """Training objective x model form x model family on the same candidates and features (post hoc analysis B)."""
+    B = J("B_RESULT.json")
+    fig = plt.figure(figsize=(7.2, 3.9))
+    gs = fig.add_gridspec(2, 2, width_ratios=[1.25, 0.8], height_ratios=[1, 1], wspace=0.42, hspace=0.62,
+                          left=0.235, right=0.985, top=0.87, bottom=0.11)
+    ax = fig.add_subplot(gs[:, 0])
+    rows = []
+    for o, lab, col in OBJ_STYLE:
+        forms = ("G",) if o == "LOCtw" else ("G", "W")
+        rows.append((None, lab, col))
+        for f in forms:
+            for fa in ("lin", "gbm"):
+                rows.append((f"{o}-{f}-{fa}", f"{FORM_LAB[f]}, {'linear' if fa == 'lin' else 'boosted trees'}", col))
+    ys = np.arange(len(rows))[::-1]
+    ax.axvspan(-0.05, 0.05, color=GRID, zorder=0)
+    ax.axvline(0, color=INK2, lw=0.6)
+    labels = []
+    for y, (m, lab, col) in zip(ys, rows):
+        if m is None:
+            labels.append(lab)
+            continue
+        labels.append("    " + lab)
+        for k, (ds, mk, off) in enumerate((("wtc11", "o", 0.17), ("h1", "s", -0.17))):
+            d = B[ds]["pairing"]["paired"][f"{m}-G8"]
+            ax.plot(d["ci95"], [y + off, y + off], color=col, lw=1.1, zorder=2, alpha=1.0 if ds == "wtc11" else 0.65)
+            ax.plot(d["diff"], y + off, mk, color=col if ds == "wtc11" else "white", mec=col, mew=0.9, ms=3.8, zorder=3)
+    ax.set_yticks(ys)
+    ax.set_yticklabels(labels, fontsize=6)
+    ax.set_ylim(-0.7, len(rows) - 0.4)
+    for t, (m, lab, col) in zip(ax.get_yticklabels(), rows):
+        if m is None:
+            t.set_fontweight("bold")
+            t.set_color(col)
+    ax.tick_params(axis="y", length=0)
+    ax.set_xlim(-0.62, 0.34)
+    ax.set_xticks([-0.6, -0.4, -0.2, 0, 0.2])
+    ax.set_xlabel("Top-1 difference from the strongest end (95% CI)")
+    ax.plot([], [], "o", color=INK2, ms=3.8, label="WTC11 (261 groups)")
+    ax.plot([], [], "s", color="white", mec=INK2, mew=0.9, ms=3.8, label="H1 (153 groups)")
+    ax.legend(fontsize=6, loc="lower left", bbox_to_anchor=(-0.02, 1.0), ncol=2, handlelength=1.0, frameon=False)
+    clean(ax, "x")
+    letter(ax, "a", x=-0.51, y=1.03)
+    for k, (ds, title) in enumerate((("wtc11", "WTC11"), ("h1", "H1"))):
+        ax = fig.add_subplot(gs[k, 1])
+        lo, pr = B[ds]["locus"], B[ds]["pairing"]["paired"]
+        ax.axhspan(-0.05, 0.05, color=GRID, zorder=0)
+        ax.axhline(0, color=INK2, lw=0.6)
+        for o, lab, col in OBJ_STYLE:
+            for f in (("G",) if o == "LOCtw" else ("G", "W")):
+                for fa in ("lin", "gbm"):
+                    m = f"{o}-{f}-{fa}"
+                    x, y = lo["pooled"][m]["prec_known"], pr[f"{m}-G8"]["diff"]
+                    ax.plot(x, y, "o" if f == "G" else "^", color=col if fa == "lin" else "white", mec=col, mew=0.9,
+                            ms=4.2, zorder=3)
+        x0 = lo["R0"]["prec_known"]
+        ax.axvline(x0, color=LGRAY, lw=0.7, ls=(0, (2, 2)), zorder=1)
+        ax.text(x0 + 0.01, -0.48, "evidence rule", fontsize=5.2, color=INK2, va="bottom")
+        ax.set_xlim(0.1, 0.8)
+        ax.set_ylim(-0.5, 0.17)
+        ax.set_ylabel("Top-1 − strongest end", fontsize=6.2)
+        ax.set_title(f"{title}: locus precision vs end choice", loc="left", fontsize=6.4)
+        clean(ax)
+        if k == 1:
+            ax.set_xlabel("Locus-level precision")
+        letter(ax, "b" if k == 0 else "c", x=-0.3, y=1.06)
+    hs = [plt.Line2D([], [], ls="", marker="o", color=INK2, ms=4), plt.Line2D([], [], ls="", marker="^", color=INK2, ms=4),
+          plt.Line2D([], [], ls="", marker="o", color="white", mec=INK2, mew=0.9, ms=4)]
+    fig.legend(hs, ["global", "within start", "boosted trees (open)"], fontsize=6, loc="upper right",
+               bbox_to_anchor=(0.995, 1.0), ncol=3, handlelength=0.8, columnspacing=0.9, frameon=False)
+    save(fig, "Fig4")
+
+
+# ------------------------------------------------------------------ Fig. 5
 def case_panel(ax, case, title):
     ends, t = case["ends"], case["tss"]
     xs = np.array([abs(e["end"] - t) / 1000 for e in ends])
@@ -334,7 +414,7 @@ def case_panel(ax, case, title):
         ax.spines[s].set_visible(False)
 
 
-def fig4():
+def fig5():
     X = J("PAPER_EXTRA.json")
     import csv
     items = list(csv.DictReader(open(os.path.join(D, "sirv_items.tsv")), delimiter="\t"))
@@ -393,7 +473,7 @@ def fig4():
         ax = fig.add_subplot(gs[1, k])
         case_panel(ax, c, f"WTC11 {c['chrom']}:{c['tss']:,} ({c['strand']}), {len(c['ends'])} candidate ends")
         letter(ax, "cd"[k], x=-0.14 if k == 0 else -0.2)
-    save(fig, "Fig4")
+    save(fig, "Fig5")
 
 
 # ------------------------------------------------------------------ supplementary
@@ -540,6 +620,6 @@ def figS5():
 if __name__ == "__main__":
     D, OUT = sys.argv[1], sys.argv[2]
     os.makedirs(OUT, exist_ok=True)
-    for f in (fig1, fig2, fig3, fig4, figS1, figS2, figS3, figS4, figS5):
+    for f in (fig1, fig2, fig3, fig4, fig5, figS1, figS2, figS3, figS4, figS5):
         f()
         print("ok", f.__name__, flush=True)
